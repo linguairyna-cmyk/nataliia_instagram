@@ -1,0 +1,32 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Per-user onboarding data — never commit or distribute
+.user-profile/
+
+# Generated distribution and local temporary files
+dist/
+.tmp/
+.temp/
+
+# Dependencies and build output
+node_modules/
+build/
+.cache/
+.next/
+coverage/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local editor / OS files
+.DS_Store
+.vscode/
+.idea/

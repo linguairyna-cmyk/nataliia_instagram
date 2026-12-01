@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "canvas": {"width": 1080, "height": 1920, "fps": 30, "format": "9:16"},
+  "subtitles": {
+    "font_name": "DejaVu Sans",
+    "script_font_name": "Great Vibes",
+    "font_size": 58,
+    "gold_font_size": 58,
+    "script_font_size": 72,
+    "gold_color_hex": "#FFC95C",
+    "text_color_hex": "#FFFFFF",
+    "outline_hex": "#151515",
+    "margin_v": 500,
+    "fade_in_ms": 90,
+    "fade_out_ms": 110,
+    "safe_zone_note": "Internal layout guidance only. Inspect the final frame and current platform UI preview where available."
+  },
+  "graphics": {
+    "font_file": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "title_font_size": 70,
+    "title_color": "white"
+  },
+  "audio": {
+    "add_background_music_by_default": false,
+    "default_sfx_volume": 0.18,
+    "speech_priority": "highest"
+  },
+  "export": {
+    "video_codec": "libx264",
+    "audio_codec": "aac",
+    "crf": 20,
+    "audio_bitrate": "192k",
+    "pixel_format": "yuv420p",
+    "fast_start": true
+  }
+}

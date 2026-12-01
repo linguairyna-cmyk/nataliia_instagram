@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI LAB edit plan V1",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": {"const": 1},
+    "fps": {"type": "integer", "minimum": 24, "maximum": 60},
+    "cuts": {
+      "type": "array",
+      "description": "Source-timeline intervals to remove. Select intervals that are genuinely silent and keep them outside approved subtitle segments.",
+      "items": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {"start": {"type": "number", "minimum": 0}, "end": {"type": "number", "exclusiveMinimum": 0}},
+        "additionalProperties": false
+      }
+    },
+    "zoom_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "zoom"],
+        "properties": {
+          "start": {"type": "number"},
+          "end": {"type": "number"},
+          "zoom": {"type": "number", "minimum": 1.0, "maximum": 1.25}
+        },
+        "additionalProperties": false
+      }
+    },
+    "titles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "text"],
+        "properties": {
+          "start": {"type": "number"},
+          "end": {"type": "number"},
+          "text": {"type": "string"},
+          "position": {"enum": ["top", "center", "bottom"]},
+          "font_size": {"type": "integer", "minimum": 24, "maximum": 120},
+          "color": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sfx": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "at"],
+        "properties": {
+          "path": {"type": "string"},
+          "at": {"type": "number", "minimum": 0},
+          "volume": {"type": "number", "minimum": 0, "maximum": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

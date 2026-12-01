@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI LAB approved subtitles V1",
+  "type": "object",
+  "required": ["version", "language", "segments"],
+  "properties": {
+    "version": {"const": 1},
+    "language": {"type": "string"},
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "exclusiveMinimum": 0},
+          "text": {"type": "string"},
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "text": {"type": "string"},
+                "style": {"enum": ["normal", "gold", "script", "gold_script"]}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "oneOf": [
+          {"required": ["text"], "not": {"required": ["parts"]}},
+          {"required": ["parts"], "not": {"required": ["text"]}}
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

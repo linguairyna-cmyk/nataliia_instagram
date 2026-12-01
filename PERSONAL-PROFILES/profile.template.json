@@ -1,0 +1,17 @@
+{
+  "profile_version": "1.0",
+  "status": "draft",
+  "language": "uk",
+  "brand_name": "",
+  "profession": "",
+  "audience_segments": [],
+  "tone_attributes": [],
+  "preferred_hooks": [],
+  "avoid_phrases": [],
+  "content_formats": [],
+  "approved_claims": [],
+  "prohibited_claims": [],
+  "voice_profile_path": ".user-profile/voice.md",
+  "brand_dna_path": ".user-profile/brand-dna.md",
+  "audience_profile_path": ".user-profile/audience.md"
+}

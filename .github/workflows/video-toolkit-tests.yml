@@ -1,0 +1,39 @@
+name: Video Editing Toolkit tests
+
+on:
+  push:
+    paths:
+      - "VIDEO-EDITING-TOOLKIT/**"
+      - ".github/workflows/video-toolkit-tests.yml"
+  pull_request:
+    paths:
+      - "VIDEO-EDITING-TOOLKIT/**"
+      - ".github/workflows/video-toolkit-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  toolkit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fontconfig fonts-dejavu-core
+
+      - name: Run unit tests
+        run: python -m unittest discover -s VIDEO-EDITING-TOOLKIT/tests -v
+
+      - name: Run synthetic render smoke test
+        run: bash VIDEO-EDITING-TOOLKIT/tests/smoke_render.sh

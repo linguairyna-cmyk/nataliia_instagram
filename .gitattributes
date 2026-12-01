@@ -1,0 +1,10 @@
+# Keep local personal profile data out of shared exports.
+.user-profile export-ignore
+
+# Unmodified original source snapshot is kept for audit only, not for redistribution.
+COURSE_AI_ASSETS_01-03 export-ignore
+COURSE_AI_ASSETS_01-03/** export-ignore
+COURSE_AI_ASSETS_01-03.zip export-ignore
+
+# Avoid nesting generated exports inside future exports.
+dist export-ignore

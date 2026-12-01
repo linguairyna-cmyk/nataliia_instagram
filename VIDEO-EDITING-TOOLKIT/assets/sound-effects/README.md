@@ -1,0 +1,1 @@
+Place only user-provided, self-created or properly licensed SFX files here. Keep the source, licence, creator and permitted-use details in ASSET-LICENSES.md before using an asset in a published Reel. No third-party sound files are bundled in V1.

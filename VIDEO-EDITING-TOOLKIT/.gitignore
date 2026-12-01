@@ -1,0 +1,17 @@
+# Temporary video jobs and generated media — never commit private source/output videos
+.venv/
+job/
+workspace/
+output/
+dist/
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.wav
+*.mp3
+*.aac
+*.ass
+*.srt
+__pycache__/
+*.py[cod]
