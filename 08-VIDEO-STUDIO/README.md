@@ -13,12 +13,13 @@
 - [MOTION-GRAPHICS-LIBRARY.md](MOTION-GRAPHICS-LIBRARY.md) — картки, скриншоти, callouts, 3D, схеми та кінетична типографіка.
 - [SOUND-DESIGN-LIBRARY.md](SOUND-DESIGN-LIBRARY.md) — SFX-категорії, Sound Design Plan та правила мікшування.
 - [EDITING-BLUEPRINT-TEMPLATE.md](templates/EDITING-BLUEPRINT-TEMPLATE.md) — структурований план монтажу, графіки, тексту й звуку.
+- [SMART-CUT-BEST-TAKE-ENGINE.md](SMART-CUT-BEST-TAKE-ENGINE.md) — вибір найкращих дублів, видалення невдалих спроб, скорочення пауз, перевірка безперервності та Human Review Mode.
 - [VIDEO-STUDIO-QUALITY-CHECKLIST.md](VIDEO-STUDIO-QUALITY-CHECKLIST.md) — Visual, Audio та Technical QA.
 - [VIDEO_BRIEF_TEMPLATE.md](templates/VIDEO_BRIEF_TEMPLATE.md) — бриф на окремий ролик.
 
 ## Workflow
 
-Джерело відео → підтвердження старту монтажу → аналіз відео/аудіо → транскрипція → повний текст субтитрів із таймкодами → виправлення й явне погодження субтитрів (або явне рішення не додавати їх) → вибір монтажного архетипу → Edit Plan → чотириколонковий Graphic Plan → окремий Sound Design Plan → render → Visual/Audio/Technical QA → MP4, План графіки та Sound Design Plan у тому самому чаті.
+Джерело відео → підтвердження старту монтажу → аналіз відео/аудіо → транскрипція → Smart Cut (дублі, невдалі спроби, паузи, Human Review, погодження рішень) → повний текст субтитрів із таймкодами → виправлення й явне погодження субтитрів (або явне рішення не додавати їх) → вибір монтажного архетипу → Edit Plan → чотириколонковий Graphic Plan → окремий Sound Design Plan → render → Visual/Audio/Technical QA → MP4, План графіки та Sound Design Plan у тому самому чаті.
 
 **До погодження субтитрів рендер, preview render і частковий export заблоковані.**
 

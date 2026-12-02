@@ -37,3 +37,6 @@ jobs:
 
       - name: Run synthetic render smoke test
         run: bash VIDEO-EDITING-TOOLKIT/tests/smoke_render.sh
+
+      - name: Run synthetic Smart Cut smoke test
+        run: bash VIDEO-EDITING-TOOLKIT/tests/smoke_smart_cut.sh

@@ -23,6 +23,17 @@ Drive event сам по собі не означає, що Claude host може 
 
 Внутрішній edit plan не є користувацьким timeline UI. Якщо запит неоднозначний або змінює суттєві творчі рішення, спитай коротке уточнення. Для стандартного затвердженого стилю не вимагай повторного погодження кожної дрібниці.
 
+## Smart Cut & Best Take Engine — до погодження субтитрів
+
+Для talking-head, експертних і навчальних записів із дублями, невдалими стартами чи довгими паузами застосовуй модуль [`08-VIDEO-STUDIO/SMART-CUT-BEST-TAKE-ENGINE.md`](../../../08-VIDEO-STUDIO/SMART-CUT-BEST-TAKE-ENGINE.md). Прочитай його перед монтажем такого відео.
+
+1. Після `transcribe` запусти `smart-cut` (бажано з `--noise-db auto`), потім `continuity-check` і переглянь кадри дублів та пари кадрів на склейках.
+2. Постав фінальну оцінку 1–10 кожному дублю з урахуванням подачі, міміки й жестів; технічна оцінка скрипта цього не враховує. Не обирай дубль лише за порядком (перший/останній).
+3. Покажи користувачу Editing Decision Log, Take Comparison Report, Human Review List і прогнозовану статистику. Кожен `NEEDS REVIEW` вирішує користувач; не погоджуй невизначені рішення сам.
+4. Лише після явного погодження рішень запусти `apply-cuts --confirm-user-approval`. Чернетку субтитрів будуй з `kept-transcript.json`, далі — стандартне погодження субтитрів.
+5. Оригінальне відео не змінюється; файл рішень зберігає всі альтернативні дублі. Будь-яка зміна рішень після `apply-cuts` блокує рендер до повторного погодження.
+6. Якщо користувач просить без Smart Cut — пропусти цей етап.
+
 ## Обов’язкове погодження субтитрів — до будь-якого рендера
 
 Погодження субтитрів — це окремий етап після стартового дозволу на монтаж. Фраза «почати монтаж» не означає, що користувач погодив розпізнаний текст.
@@ -158,7 +169,8 @@ The executable V1 toolkit is in `VIDEO-EDITING-TOOLKIT/`. Read its README before
 - **Private input:** Google Drive remains the approved source. Only process a source after it is securely available in the active cloud session through an authorised Drive/file-transfer mechanism. V1 does not implement Drive OAuth, folder watching or automatic polling. Never ask the user to make a private video public. Never commit source or output media to GitHub. Keep all job files inside the ignored `VIDEO-EDITING-TOOLKIT/job/` directory.
 - **Inspect/transcribe:** use `video_toolkit.py inspect` and `video_toolkit.py transcribe`. faster-whisper returns a machine-generated transcript with detected language, segment and word timestamps. It is a draft only; inspect the content and prepare the complete user-facing transcript/subtitle version in chat.
 - **Subtitle approval:** show the full transcript and proposed caption segmentation, preserve the original spoken language and wording, and wait for explicit approval or explicit no-subtitles choice. Only then call the `approve` command with `--confirm-user-approval`. The command saves SHA-256 hashes for the source file and exact subtitle JSON. The renderer refuses to run without a matching approval record. Any subtitle/source change requires a new approval.
-- **Edit plan:** create `VIDEO-EDITING-TOOLKIT/job/edit-plan.json` only after subtitle approval. V1 supports clean cuts, restrained punch-in zooms (1.00–1.25), basic timed title overlays, styled captions and optional SFX. Cuts must be selected inside genuine pauses. The renderer detects caption/cut overlap, but V1 does not independently prove silence; listen to/review the source audio before planning cuts.
+- **Smart Cut:** for recordings with repeated takes, failed starts or long pauses run `smart-cut` → `continuity-check` → user review of every NEEDS REVIEW item → `apply-cuts --confirm-user-approval` before drafting subtitles. `apply-cuts` writes the cuts plus a SHA-256 lock of the decision file into the edit plan; the renderer refuses if the decisions change afterwards. Rules: `08-VIDEO-STUDIO/SMART-CUT-BEST-TAKE-ENGINE.md`.
+- **Edit plan:** create `VIDEO-EDITING-TOOLKIT/job/edit-plan.json` only after subtitle approval. V1 supports clean cuts, restrained punch-in zooms (1.00–1.25), basic timed title overlays, styled captions and optional SFX. Cuts must be selected inside genuine pauses. The renderer detects caption/cut overlap; `smart-cut` verifies pause cuts against FFmpeg silence detection, but manually added cuts are not acoustically verified.
 - **Render/QC:** run `render`, then `validate`. The automated validator checks streams, vertical 1080×1920, H.264/AAC, duration and non-empty output. Manually inspect the final MP4 as well; technical PASS is not a visual-quality guarantee. Do not claim checks that were not performed.
 - **Deliver:** the final file path is `VIDEO-EDITING-TOOLKIT/dist/final.mp4`. Attach this actual MP4 to the **same Claude Code chat** where the user requested the edit, together with the exact four-column Graphic Plan and separate Sound Design Plan. A GitHub Actions artifact, GitHub link or Drive URL is not accepted as delivery. If the current Claude Code host cannot attach the file in the same chat, say delivery is blocked and do not claim the job is complete.
 - **CI:** `.github/workflows/video-toolkit-tests.yml` is for unit tests and synthetic generated test videos only. Never pass private source videos, personal footage, credentials or finished Reels to GitHub Actions.

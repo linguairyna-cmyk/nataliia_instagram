@@ -16,6 +16,25 @@
         "additionalProperties": false
       }
     },
+    "audio_edge_fade_ms": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50,
+      "description": "Micro audio fade applied only at cut boundaries to avoid clicks (default 10). Never used to hide incompatible speech."
+    },
+    "smart_cut": {
+      "type": "object",
+      "description": "Written by apply-cuts. Render refuses if the decision file hash no longer matches.",
+      "required": ["decisions_file", "decisions_sha256"],
+      "properties": {
+        "decisions_file": {"type": "string"},
+        "decisions_sha256": {"type": "string"},
+        "source_sha256": {"type": "string"},
+        "approved_at": {"type": "string"},
+        "approval_basis": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
     "zoom_events": {
       "type": "array",
       "items": {

@@ -106,7 +106,7 @@
 
 Обов’язковий порядок монтажу:
 1. Отримай підтвердження користувача на старт монтажу.
-2. Проаналізуй відео й підготуй повну транскрипцію/чернетку субтитрів із таймкодами.
+2. Проаналізуй відео й підготуй повну транскрипцію/чернетку субтитрів із таймкодами. Якщо в записі є дублі, невдалі старти чи довгі паузи — спершу застосуй Smart Cut & Best Take Engine (`08-VIDEO-STUDIO/SMART-CUT-BEST-TAKE-ENGINE.md`): вибір дублів, видалення невдалих спроб, скорочення пауз, Human Review і явне погодження рішень; субтитри готуй лише з мовлення, що залишилося.
 3. Покажи текст у чаті. Виправляй лише очевидні помилки розпізнавання; сумнівні слова позначай [у квадратних дужках]. Не перекладай і не вигадуй слова.
 4. Дочекайся явного погодження саме цієї версії субтитрів або явного рішення не додавати їх. Початкове підтвердження монтажу не є погодженням субтитрів.
 5. **Не запускай рендер, preview render, частковий MP4 чи export, поки чинне погодження не збережене в job state.** Якщо текст/пунктуація/переноси/сегментація змінюються після погодження, покажи оновлену версію та погодь повторно.
@@ -137,6 +137,7 @@ The executable editing toolkit lives in `VIDEO-EDITING-TOOLKIT/`; read its READM
 - Set up a fresh cloud session with `bash VIDEO-EDITING-TOOLKIT/scripts/setup_cloud_environment.sh`. Report install/network/permission blockers honestly.
 - Google Drive remains the approved input source. V1 does not yet implement Drive OAuth or folder watching; the source must be securely transferred into the cloud session by an authorised supported mechanism. Keep temporary jobs inside the ignored `VIDEO-EDITING-TOOLKIT/job/` folder.
 - Use the V1 CLI for metadata inspection, multilingual transcription, exact subtitle approval, FFmpeg rendering and technical validation. The full transcript and subtitle version must be explicitly approved before render.
+- Smart Cut & Best Take Engine (`smart-cut` → `continuity-check` → user review → `apply-cuts --confirm-user-approval`) runs before subtitle drafting for recordings with retakes or long pauses. Uncertain decisions stay NEEDS REVIEW until the user resolves them; the renderer refuses if approved decisions change.
 - V1 currently supports clean cuts, restrained zoom, simple title overlays, styled subtitles, optional licensed SFX and vertical MP4 export. Do not claim B-roll search, complex animation/3D, face tracking, Remotion, auto Drive ingestion or automatic music selection.
 - The final MP4 must be attached to the **same Claude Code chat** as the original request, alongside the four-column Graphic Plan and separate Sound Design Plan. A GitHub Actions Artifact or Drive URL is not a substitute. If same-chat attachment delivery is unavailable in the actual host, report the blocker.
 - GitHub Actions runs only synthetic tests. Never send private user videos or finished Reels to Actions or commit them to GitHub.

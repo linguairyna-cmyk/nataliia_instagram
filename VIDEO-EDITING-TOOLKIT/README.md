@@ -8,7 +8,8 @@
 - Розпізнавання мовлення через multilingual faster-whisper із таймкодами сегментів і слів.
 - Обов'язкове явне погодження субтитрів перед будь-яким рендером. Погодження прив'язується до SHA-256 вихідного відео та точного JSON субтитрів.
 - Субтитри ASS: білий текст, золоті голосові наголоси (#FFC95C), Great Vibes для фрагментів, які позначені курсивом у погодженому Плані графіки.
-- Вирізання визначених фрагментів, помірні punch-in zoom 1.00–1.25, прості текстові заголовки.
+- Smart Cut & Best Take Engine: пошук повторених дублів і невдалих стартів у транскрипті, технічна попередня оцінка дублів, FFmpeg-детекція тиші (поріг −38 dBFS або auto), скорочення довгих пауз зі збереженням room tone, пари кадрів для перевірки склейок, Human Review Mode і блокування рендера до погодження рішень. Див. [08-VIDEO-STUDIO/SMART-CUT-BEST-TAKE-ENGINE.md](../08-VIDEO-STUDIO/SMART-CUT-BEST-TAKE-ENGINE.md).
+- Вирізання визначених фрагментів, помірні punch-in zoom 1.00–1.25, прості текстові заголовки; мікрофейди аудіо 10 мс на склейках проти клацань.
 - Додавання лише явно запланованих SFX з наданих або ліцензованих аудіофайлів.
 - Експорт вертикального MP4 1080×1920, H.264/AAC та базова технічна перевірка.
 
@@ -44,6 +45,17 @@ Toolkit приймає приватний файл після того, як а�
     VIDEO-EDITING-TOOLKIT/.venv/bin/python VIDEO-EDITING-TOOLKIT/scripts/video_toolkit.py transcribe --input VIDEO-EDITING-TOOLKIT/job/source.mp4 --output VIDEO-EDITING-TOOLKIT/job/transcript.json --model small
 
    За потреби можна задати мову явно через --language en, --language uk або --language pl. За замовчуванням мова визначається автоматично. Це машинна чернетка, не підтверджений текст.
+
+3a. Smart Cut (якщо в записі є дублі, невдалі старти або довгі паузи):
+
+    VIDEO-EDITING-TOOLKIT/.venv/bin/python VIDEO-EDITING-TOOLKIT/scripts/video_toolkit.py smart-cut --input VIDEO-EDITING-TOOLKIT/job/source.mp4 --transcript VIDEO-EDITING-TOOLKIT/job/transcript.json --output VIDEO-EDITING-TOOLKIT/job/smart-cut.json --report VIDEO-EDITING-TOOLKIT/job/smart-cut-report.md --noise-db auto
+    VIDEO-EDITING-TOOLKIT/.venv/bin/python VIDEO-EDITING-TOOLKIT/scripts/video_toolkit.py continuity-check --input VIDEO-EDITING-TOOLKIT/job/source.mp4 --decisions VIDEO-EDITING-TOOLKIT/job/smart-cut.json --frames-dir VIDEO-EDITING-TOOLKIT/job/continuity --output VIDEO-EDITING-TOOLKIT/job/continuity.json
+
+   Переглянь кадри, постав фінальні оцінки дублям, покажи звіт користувачу й вирішіть усі NEEDS REVIEW. Після явного погодження:
+
+    VIDEO-EDITING-TOOLKIT/.venv/bin/python VIDEO-EDITING-TOOLKIT/scripts/video_toolkit.py apply-cuts --input VIDEO-EDITING-TOOLKIT/job/source.mp4 --decisions VIDEO-EDITING-TOOLKIT/job/smart-cut.json --plan-out VIDEO-EDITING-TOOLKIT/job/edit-plan.json --kept-transcript VIDEO-EDITING-TOOLKIT/job/kept-transcript.json --report VIDEO-EDITING-TOOLKIT/job/smart-cut-final.md --confirm-user-approval
+
+   Субтитри далі готуй з kept-transcript.json. На кроці 6 доповнюй цей edit-plan.json (zoom, titles, SFX), не змінюючи cuts і smart_cut; якщо вирізки треба змінити — редагуй рішення і запускай apply-cuts повторно.
 
 4. Підготуй повний текст субтитрів із таймкодами з транскрипції та покажи його користувачеві в чаті. Не перекладай, не переписуй і не покращуй слова спікера. Сумнівні місця позначай у квадратних дужках. Дочекайся явного погодження саме цієї версії або явного рішення не додавати субтитри.
 
@@ -83,7 +95,7 @@ Toolkit приймає приватний файл після того, як а�
       "sfx": [{"path": "VIDEO-EDITING-TOOLKIT/assets/sound-effects/whoosh.wav", "at": 2.4, "volume": 0.16}]
     }
 
-   Cuts мають бути обрані у справжніх паузах і не повинні перетинати погоджений сегмент субтитрів. Renderer перевіряє конфлікт із сегментами субтитрів, але V1 не має незалежного акустичного детектора тиші: Claude повинен перевірити аудіо, перш ніж планувати вирізання. Zoom обмежений 1.00–1.25. Час titles і SFX вказується за фінальною монтажною шкалою. SFX має бути наданий користувачем або належно ліцензований та внесений до ASSET-LICENSES.md. Порожній масив sfx — нормальний варіант.
+   Cuts мають бути обрані у справжніх паузах і не повинні перетинати погоджений сегмент субтитрів. Renderer перевіряє конфлікт із сегментами субтитрів. Вирізки пауз, створені smart-cut, перевірені FFmpeg-детектором тиші; вирізки, додані вручну, акустично не перевіряються — Claude повинен перевірити аудіо, перш ніж їх планувати. Zoom обмежений 1.00–1.25. Час titles і SFX вказується за фінальною монтажною шкалою. SFX має бути наданий користувачем або належно ліцензований та внесений до ASSET-LICENSES.md. Порожній масив sfx — нормальний варіант.
 
 7. Запусти рендер та перевір MP4:
 
@@ -106,7 +118,8 @@ Toolkit приймає приватний файл після того, як а�
 
 ## Межі V1
 
-- Є: inspect, multilingual transcript draft with word timestamps, explicit subtitle approval lock, clean cuts, restrained punch-in zoom, basic title overlays, styled subtitles, optional SFX, vertical MP4 export and technical validation.
+- Є: inspect, multilingual transcript draft with word timestamps, Smart Cut take/silence analysis with Human Review and decision lock, explicit subtitle approval lock, clean cuts, restrained punch-in zoom, basic title overlays, styled subtitles, optional SFX, vertical MP4 export and technical validation.
 - Немає: автоматичного Google Drive OAuth/watcher, proactive notifications, гарантованої автоматичної доставки attachment без перевірки host, пошуку B-roll, складних 3D/Remotion-сцен, складних масок/ротоскопіювання, автоматичного face tracking або автоматичного вибору музики.
 - faster-whisper створює машинну чернетку; користувач має перевірити повний текст і погодити його.
+- Smart Cut не оцінює автоматично міміку, жести, енергію чи інтонацію: це робить Claude за кадрами з continuity-check, а остаточне рішення за користувачем. Відеокросфейди та автоматичне маскування jump cut не реалізовані.
 - Статус READY дозволений лише після запуску тестів, перевірки реального cloud environment та підтвердження доставки файлу як вкладення в той самий чат. Невиконані перевірки позначай NOT RUN.

@@ -11,6 +11,17 @@ Use this checklist for every rendered job. Mark each item PASS / FAIL / NOT RUN.
 - B-roll and screenshots are authentic, supplied, licensed or clearly illustrative.
 - Every inserted visual supports the relevant spoken point.
 
+## Smart Cut & Best Take (if used)
+
+- Every NEEDS REVIEW item was resolved by the user before apply-cuts.
+- No unnecessary failed takes or unintended repeated sentences remain.
+- No excessive silence remains; natural breathing and intentional pauses are preserved.
+- No words or syllables are cut (check every cut boundary by listening context and kept-transcript).
+- Background noise/room tone does not jump at cuts (continuity-check audio flags reviewed).
+- Before/after frame pairs reviewed for head, face and gesture jumps.
+- Original meaning preserved; opening and ending feel intentional.
+- Final report includes Decision Log, Take Comparison, Human Review List and Final Statistics.
+
 ## Editing and visual rhythm
 
 - Editing archetype(s) match the approved direction.
